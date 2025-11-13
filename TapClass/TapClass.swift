@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct ClassTap: App {
+struct TapClass: App {
     @StateObject private var session = SessionManager()
 
     var body: some Scene {

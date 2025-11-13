@@ -7,13 +7,13 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		9AFD23FD2EC553C100EED62D /* ClassTap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClassTap.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9AFD23FD2EC553C100EED62D /* TapClass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TapClass.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		9AFD23FF2EC553C100EED62D /* ClassTap */ = {
+		9AFD23FF2EC553C100EED62D /* TapClass */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = ClassTap;
+			path = TapClass;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -32,7 +32,7 @@
 		9AFD23F42EC553C100EED62D = {
 			isa = PBXGroup;
 			children = (
-				9AFD23FF2EC553C100EED62D /* ClassTap */,
+				9AFD23FF2EC553C100EED62D /* TapClass */,
 				9AFD23FE2EC553C100EED62D /* Products */,
 			);
 			sourceTree = "<group>";
@@ -40,7 +40,7 @@
 		9AFD23FE2EC553C100EED62D /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				9AFD23FD2EC553C100EED62D /* ClassTap.app */,
+				9AFD23FD2EC553C100EED62D /* TapClass.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,9 +48,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		9AFD23FC2EC553C100EED62D /* ClassTap */ = {
+		9AFD23FC2EC553C100EED62D /* TapClass */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9AFD24082EC553C200EED62D /* Build configuration list for PBXNativeTarget "ClassTap" */;
+			buildConfigurationList = 9AFD24082EC553C200EED62D /* Build configuration list for PBXNativeTarget "TapClass" */;
 			buildPhases = (
 				9AFD23F92EC553C100EED62D /* Sources */,
 				9AFD23FA2EC553C100EED62D /* Frameworks */,
@@ -61,13 +61,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				9AFD23FF2EC553C100EED62D /* ClassTap */,
+				9AFD23FF2EC553C100EED62D /* TapClass */,
 			);
-			name = ClassTap;
+			name = TapClass;
 			packageProductDependencies = (
 			);
 			productName = Attendance;
-			productReference = 9AFD23FD2EC553C100EED62D /* ClassTap.app */;
+			productReference = 9AFD23FD2EC553C100EED62D /* TapClass.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -85,7 +85,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 9AFD23F82EC553C100EED62D /* Build configuration list for PBXProject "ClassTap" */;
+			buildConfigurationList = 9AFD23F82EC553C100EED62D /* Build configuration list for PBXProject "TapClass" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -99,7 +99,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				9AFD23FC2EC553C100EED62D /* ClassTap */,
+				9AFD23FC2EC553C100EED62D /* TapClass */,
 			);
 		};
 /* End PBXProject section */
@@ -251,7 +251,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = ClassTap/ClassTap.entitlements;
+				CODE_SIGN_ENTITLEMENTS = TapClass/TapClass.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7HGHD4LG29;
@@ -261,8 +261,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -271,12 +271,16 @@
 				PRODUCT_BUNDLE_IDENTIFIER = yanis.zeghiche.classtap;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -285,7 +289,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = ClassTap/ClassTap.entitlements;
+				CODE_SIGN_ENTITLEMENTS = TapClass/TapClass.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7HGHD4LG29;
@@ -295,8 +299,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -305,19 +309,23 @@
 				PRODUCT_BUNDLE_IDENTIFIER = yanis.zeghiche.classtap;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		9AFD23F82EC553C100EED62D /* Build configuration list for PBXProject "ClassTap" */ = {
+		9AFD23F82EC553C100EED62D /* Build configuration list for PBXProject "TapClass" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				9AFD24062EC553C200EED62D /* Debug */,
@@ -326,7 +334,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9AFD24082EC553C200EED62D /* Build configuration list for PBXNativeTarget "ClassTap" */ = {
+		9AFD24082EC553C200EED62D /* Build configuration list for PBXNativeTarget "TapClass" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				9AFD24092EC553C200EED62D /* Debug */,
