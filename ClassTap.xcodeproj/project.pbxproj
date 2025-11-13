@@ -7,13 +7,13 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		9AFD23FD2EC553C100EED62D /* Attendance.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Attendance.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9AFD23FD2EC553C100EED62D /* ClassTap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClassTap.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		9AFD23FF2EC553C100EED62D /* Attendance */ = {
+		9AFD23FF2EC553C100EED62D /* ClassTap */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Attendance;
+			path = ClassTap;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -32,7 +32,7 @@
 		9AFD23F42EC553C100EED62D = {
 			isa = PBXGroup;
 			children = (
-				9AFD23FF2EC553C100EED62D /* Attendance */,
+				9AFD23FF2EC553C100EED62D /* ClassTap */,
 				9AFD23FE2EC553C100EED62D /* Products */,
 			);
 			sourceTree = "<group>";
@@ -40,7 +40,7 @@
 		9AFD23FE2EC553C100EED62D /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				9AFD23FD2EC553C100EED62D /* Attendance.app */,
+				9AFD23FD2EC553C100EED62D /* ClassTap.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,9 +48,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		9AFD23FC2EC553C100EED62D /* Attendance */ = {
+		9AFD23FC2EC553C100EED62D /* ClassTap */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9AFD24082EC553C200EED62D /* Build configuration list for PBXNativeTarget "Attendance" */;
+			buildConfigurationList = 9AFD24082EC553C200EED62D /* Build configuration list for PBXNativeTarget "ClassTap" */;
 			buildPhases = (
 				9AFD23F92EC553C100EED62D /* Sources */,
 				9AFD23FA2EC553C100EED62D /* Frameworks */,
@@ -61,13 +61,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				9AFD23FF2EC553C100EED62D /* Attendance */,
+				9AFD23FF2EC553C100EED62D /* ClassTap */,
 			);
-			name = Attendance;
+			name = ClassTap;
 			packageProductDependencies = (
 			);
 			productName = Attendance;
-			productReference = 9AFD23FD2EC553C100EED62D /* Attendance.app */;
+			productReference = 9AFD23FD2EC553C100EED62D /* ClassTap.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -85,7 +85,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 9AFD23F82EC553C100EED62D /* Build configuration list for PBXProject "Attendance" */;
+			buildConfigurationList = 9AFD23F82EC553C100EED62D /* Build configuration list for PBXProject "ClassTap" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -99,7 +99,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				9AFD23FC2EC553C100EED62D /* Attendance */,
+				9AFD23FC2EC553C100EED62D /* ClassTap */,
 			);
 		};
 /* End PBXProject section */
@@ -251,11 +251,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ClassTap/ClassTap.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7HGHD4LG29;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NFCReaderUsageDescription = "Cette app utilise NFC pour scanner les tags de présence";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -266,7 +268,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = edu.sfsu.Attendance;
+				PRODUCT_BUNDLE_IDENTIFIER = yanis.zeghiche.classtap;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -283,11 +285,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ClassTap/ClassTap.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7HGHD4LG29;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NFCReaderUsageDescription = "Cette app utilise NFC pour scanner les tags de présence";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -298,7 +302,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = edu.sfsu.Attendance;
+				PRODUCT_BUNDLE_IDENTIFIER = yanis.zeghiche.classtap;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -313,7 +317,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		9AFD23F82EC553C100EED62D /* Build configuration list for PBXProject "Attendance" */ = {
+		9AFD23F82EC553C100EED62D /* Build configuration list for PBXProject "ClassTap" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				9AFD24062EC553C200EED62D /* Debug */,
@@ -322,7 +326,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9AFD24082EC553C200EED62D /* Build configuration list for PBXNativeTarget "Attendance" */ = {
+		9AFD24082EC553C200EED62D /* Build configuration list for PBXNativeTarget "ClassTap" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				9AFD24092EC553C200EED62D /* Debug */,
