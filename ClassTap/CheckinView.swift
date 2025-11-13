@@ -14,6 +14,8 @@ struct CheckinView: View {
     @State private var showSuccessAnimation = false
     @State private var successScale: CGFloat = 0.5
     @State private var successOpacity: Double = 0.0
+    @State private var nfcSessionClosed = false
+    @State private var shouldTriggerAnimationAfterSession = false
     
     private let nfcReader = NFCReader()
     let backendURL = URL(string: "https://isys556-attendance-production.up.railway.app")!
@@ -181,6 +183,9 @@ struct CheckinView: View {
     
     func startScan() {
         statusMessage = "Bring your iPhone close to the NFC tag..."
+        nfcSessionClosed = false
+        shouldTriggerAnimationAfterSession = false
+        
         nfcReader.startReading(
             onTagRead: { tagId in
                 // Filter out synthetic error strings just in case
@@ -195,6 +200,15 @@ struct CheckinView: View {
             onError: { error in
                 DispatchQueue.main.async {
                     self.statusMessage = "NFC Error: \(error.localizedDescription)"
+                    self.nfcSessionClosed = true
+                    self.shouldTriggerAnimationAfterSession = false
+                }
+            },
+            onSessionEnded: {
+                self.nfcSessionClosed = true
+                if self.shouldTriggerAnimationAfterSession {
+                    self.shouldTriggerAnimationAfterSession = false
+                    self.triggerSuccessAnimation()
                 }
             }
         )
@@ -227,6 +241,7 @@ struct CheckinView: View {
             if let error = error {
                 DispatchQueue.main.async {
                     self.statusMessage = "Network error: \(error.localizedDescription)"
+                    self.shouldTriggerAnimationAfterSession = false
                 }
                 return
             }
@@ -234,6 +249,7 @@ struct CheckinView: View {
             guard let httpResp = response as? HTTPURLResponse else {
                 DispatchQueue.main.async {
                     self.statusMessage = "Invalid server response"
+                    self.shouldTriggerAnimationAfterSession = false
                 }
                 return
             }
@@ -241,16 +257,25 @@ struct CheckinView: View {
             if httpResp.statusCode == 200 {
                 DispatchQueue.main.async {
                     self.statusMessage = "Attendance recorded successfully ✅"
-                    self.triggerSuccessAnimation()
+                    if self.nfcSessionClosed {
+                        self.triggerSuccessAnimation()
+                    } else {
+                        self.shouldTriggerAnimationAfterSession = true
+                    }
                 }
             } else if httpResp.statusCode == 409 {
                 DispatchQueue.main.async {
                     self.statusMessage = "Already checked in for today ✅"
-                    self.triggerSuccessAnimation()
+                    if self.nfcSessionClosed {
+                        self.triggerSuccessAnimation()
+                    } else {
+                        self.shouldTriggerAnimationAfterSession = true
+                    }
                 }
             } else {
                 DispatchQueue.main.async {
                     self.statusMessage = "Error (\(httpResp.statusCode)) during check-in"
+                    self.shouldTriggerAnimationAfterSession = false
                 }
             }
         }.resume()

@@ -16,11 +16,15 @@ class NFCReader: NSObject, ObservableObject, NFCNDEFReaderSessionDelegate {
     
     private var onTagRead: ((String) -> Void)?
     private var onError: ((Error) -> Void)?
+    private var onSessionEnded: (() -> Void)?
     private var session: NFCNDEFReaderSession?
     
-    func startReading(onTagRead: @escaping (String) -> Void, onError: ((Error) -> Void)? = nil) {
+    func startReading(onTagRead: @escaping (String) -> Void,
+                     onError: ((Error) -> Void)? = nil,
+                     onSessionEnded: (() -> Void)? = nil) {
         self.onTagRead = onTagRead
         self.onError = onError
+        self.onSessionEnded = onSessionEnded
         
         #if targetEnvironment(simulator)
         // Simulator does not support NFC; report a clear error.
@@ -47,6 +51,10 @@ class NFCReader: NSObject, ObservableObject, NFCNDEFReaderSessionDelegate {
         
         // Ignore the normal "First NDEF tag read" or code 100 indicating expected invalidation
         if ns.code == 100 || error.localizedDescription.contains("First NDEF tag read") {
+            DispatchQueue.main.async { [weak self] in
+                self?.onSessionEnded?()
+                self?.onSessionEnded = nil
+            }
             return
         }
         
